@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>aHUS vs TTP: Complete Diagnostic & Treatment Protocol</title>
+    <style>
+        :root {
+            --bg: #f0f5fb;
+            --card-bg: #f9fcff;
+            --text: #1a2b3c;
+            --border: #dfe9f3;
+            --highlight-ahus: #d9eafb;
+            --highlight-ttp: #fce4e4;
+            --btn-primary: #1b5a82;
+            --accent-ahus: #1d7550;
+            --accent-ttp: #b93939;
+            --tooltip-bg: #1e3a5f;
+            --table-header: #1f486b;
+            --shadow: 0 25px 50px -10px rgba(0, 30, 60, 0.25);
+            --step-bg: #ffffff;
+        }
+
+        .dark-mode {
+            --bg: #0f1a2e;
+            --card-bg: #162338;
+            --text: #d0dde8;
+            --border: #2a3d58;
+            --highlight-ahus: #1a3348;
+            --highlight-ttp: #3d1a1a;
+            --btn-primary: #2d7ab5;
+            --table-header: #1a3550;
+            --tooltip-bg: #0d1b2a;
+            --shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.5);
+            --step-bg: #1a2940;
+        }
+
+        .dark-mode body {
+            color: #d0dde8;
+        }
+        .dark-mode .container {
+            background: #0d1827;
+        }
+        .dark-mode h1,
+        .dark-mode h2,
+        .dark-mode h3 {
+            color: #c8d8ea;
+        }
+        .dark-mode .card,
+        .dark-mode .score-panel,
+        .dark-mode .treatment-card,
+        .dark-mode .flow-step,
+        .dark-mode .step,
+        .dark-mode .plasmic-grid {
+            background: var(--card-bg);
+            border-color: var(--border);
+        }
+        .dark-mode .decision-table th {
+            background: var(--table-header);
+        }
+        .dark-mode .decision-table td {
+            border-color: #2a3d58;
+        }
+        .dark-mode .algorithm-flow {
+            background: #152236;
+            border-color: #2a3d58;
+        }
+        .dark-mode .protocol-box {
+            background: #152236;
+        }
+        .dark-mode .step {
+            background: var(--step-bg);
+        }
+        .dark-mode .footnote {
+            background: #152236;
+            color: #a0b8d0;
+        }
+        .dark-mode .treatment-list li {
+            border-color: #2a3d58;
+        }
+        .dark-mode .result-bar {
+            background: #1a2e44;
+        }
+        .dark-mode .highlight-med {
+            background: #1e3d5c;
+            color: #7bb8e0;
+        }
+        .dark-mode .ttp .highlight-med {
+            background: #4d1c1c;
+            color: #f0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+            padding: 1.8rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            color: var(--text);
+            line-height: 1.5;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 36px;
+            padding: 2.2rem 2.2rem 2.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        .dark-mode .container {
+            background: #0d1827;
+        }
+
+        .header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 3px solid #d2e2f5;
+            padding-bottom: 0.8rem;
+        }
+        .dark-mode .header-row {
+            border-color: #2a3d58;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #0a1a2b;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            flex: 1;
+        }
+        .dark-mode h1 {
+            color: #c8d8ea;
+        }
+
+        h1 small {
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: #e3eef9;
+            color: #164863;
+            padding: 0.25rem 1.2rem;
+            border-radius: 40px;
+            letter-spacing: 0.2px;
+        }
+        .dark-mode h1 small {
+            background: #1e3550;
+            color: #9ab8d8;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .badge-emergency {
+            background: #b22234;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 0.25rem 1.2rem;
+            border-radius: 30px;
+        }
+        .dark-mode .badge-emergency {
+            background: #8b1a1a;
+        }
+
+        .small-btn {
+            background: #4a6a8a;
+            color: white;
+            border: none;
+            font-weight: 600;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .small-btn:hover {
+            background: #2d4d6a;
+        }
+        .small-btn.dark-toggle {
+            background: #3a3f55;
+        }
+        .small-btn.dark-toggle:hover {
+            background: #252838;
+        }
+
+        .update-tag {
+            font-size: 0.7rem;
+            color: #5a7a9a;
+            background: #eef3f9;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .dark-mode .update-tag {
+            background: #1e2d40;
+            color: #8aa0b8;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin: 0.8rem 0 0.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0b2b44;
+            border-bottom: 2px dashed #c8daea;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+        .dark-mode .card h2 {
+            color: #b0c8e0;
+            border-color: #3a5070;
+        }
+
+        .score-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem 1.9rem;
+            margin: 1.5rem 0 1rem;
+            border: 1px solid #d9e5f2;
+            box-shadow: 0 10px 20px -8px rgba(0, 32, 64, 0.08);
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .dark-mode .score-panel {
+            background: var(--card-bg);
+            border-color: var(--border);
+        }
+
+        .score-panel h3 {
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: #0b2f4a;
+            margin-bottom: 0.7rem;
+        }
+        .dark-mode .score-panel h3 {
+            color: #b8cfe0;
+        }
+
+        .plasmic-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem 1.5rem;
+            background: #f3f7fc;
+            padding: 1.2rem 1.6rem;
+            border-radius: 18px;
+            margin: 1rem 0 1.3rem;
+            transition: background 0.3s;
+        }
+        .dark-mode .plasmic-grid {
+            background: #1a283a;
+        }
+
+        .plasmic-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.93rem;
+        }
+
+        .plasmic-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: #1f5f87;
+            flex-shrink: 0;
+        }
+
+        .tooltip-trigger {
+            border-bottom: 1px dotted #4a7aa0;
+            cursor: help;
+            position: relative;
+        }
+        .tooltip-trigger:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 120%;
+            left: 0;
+            background: var(--tooltip-bg);
+            color: #ffffff;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            white-space: nowrap;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+        .dark-mode .tooltip-trigger:hover::after {
+            background: #0d1b2a;
+            border: 1px solid #3a5070;
+        }
+
+        .result-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background: #e5eff9;
+            border-radius: 40px;
+            padding: 0.6rem 1.8rem;
+            margin: 0.6rem 0 0.3rem;
+            transition: background 0.3s;
+        }
+        .dark-mode .result-bar {
+            background: #1a2e44;
+        }
+
+        .score-number {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #003b66;
+        }
+        .dark-mode .score-number {
+            color: #7ab0d8;
+        }
+
+        .risk-badge {
+            font-weight: 600;
+            padding: 0.35rem 1.5rem;
+            border-radius: 40px;
+            background: #cbddec;
+            color: #0a3147;
+            letter-spacing: 0.3px;
+            transition: 0.3s;
+        }
+
+        .risk-low {
+            background: #bcd8b9;
+            color: #1a3d1a;
+        }
+        .risk-intermediate {
+            background: #fbdf8e;
+            color: #5c3f0a;
+        }
+        .risk-high {
+            background: #f7bcbc;
+            color: #7a2020;
+        }
+
+        .probability-note {
+            font-size: 0.82rem;
+            margin-top: 0.5rem;
+            padding: 0.4rem 1rem;
+            background: #f0f6fc;
+            border-radius: 20px;
+            color: #2d4b6a;
+        }
+        .dark-mode .probability-note {
+            background: #1a2a3a;
+            color: #90a8c0;
+        }
+
+        .decision-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            margin: 1.2rem 0;
+            transition: background 0.3s;
+        }
+        .dark-mode .decision-table {
+            background: var(--card-bg);
+        }
+
+        .decision-table th {
+            background: var(--table-header);
+            color: white;
+            font-weight: 600;
+            padding: 12px 12px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .decision-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e4ecf5;
+            font-size: 0.94rem;
+            transition: border-color 0.3s;
+        }
+        .dark-mode .decision-table td {
+            border-color: #2a3d58;
+        }
+
+        .algorithm-flow {
+            background: #f4f8fd;
+            border-radius: 20px;
+            padding: 1rem 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem 0.8rem;
+            border: 1px solid #dce7f2;
+            font-weight: 500;
+            margin: 1.2rem 0;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .dark-mode .algorithm-flow {
+            background: #152236;
+            border-color: #2a3d58;
+        }
+
+        .flow-step {
+            background: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            border: 1px solid #cbddec;
+            font-size: 0.9rem;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .dark-mode .flow-step {
+            background: #1a2840;
+            border-color: #3a5070;
+        }
+
+        .arrow {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #3c5a77;
+            margin: 0 0.1rem;
+        }
+
+        .treatment-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .treatment-card {
+            border-radius: 24px;
+            padding: 1.5rem 1.8rem;
+            background: var(--card-bg);
+            border: 2px solid #e2ecf5;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .dark-mode .treatment-card {
+            border-color: var(--border);
+        }
+
+        .treatment-card.ahus {
+            border-left: 8px solid var(--accent-ahus);
+        }
+        .treatment-card.ttp {
+            border-left: 8px solid var(--accent-ttp);
+        }
+
+        .treatment-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .treatment-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .treatment-list li {
+            padding: 0.6rem 0 0.6rem 1.8rem;
+            position: relative;
+            border-bottom: 1px solid #eef3f9;
+            font-size: 0.94rem;
+            transition: border-color 0.3s;
+        }
+        .dark-mode .treatment-list li {
+            border-color: #2a3d58;
+        }
+
+        .treatment-list li:last-child {
+            border-bottom: none;
+        }
+
+        .treatment-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #1f5b84;
+            font-weight: 700;
+        }
+
+        .ttp .treatment-list li::before {
+            color: #b22222;
+        }
+
+        .highlight-med {
+            background: #e3f0fc;
+            padding: 0.1rem 0.7rem;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #00407a;
+        }
+        .dark-mode .highlight-med {
+            background: #1e3d5c;
+            color: #7bb8e0;
+        }
+
+        .ttp .highlight-med {
+            background: #fce8e8;
+            color: #881c1c;
+        }
+        .dark-mode .ttp .highlight-med {
+            background: #4d1c1c;
+            color: #f0a0a0;
+        }
+
+        .timeline-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            align-items: center;
+            margin: 0.8rem 0;
+            font-size: 0.85rem;
+            background: #f8fafd;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+        }
+        .dark-mode .timeline-bar {
+            background: #1a283a;
+        }
+
+        .protocol-box {
+            background: #eaf2fc;
+            border-radius: 24px;
+            padding: 1.5rem 2rem;
+            margin: 1rem 0 0.2rem;
+            border-left: 6px solid #1d6396;
+            transition: background 0.3s;
+        }
+        .dark-mode .protocol-box {
+            background: #152236;
+        }
+
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 1rem;
+            background: var(--step-bg);
+            padding: 0.8rem 1.2rem;
+            border-radius: 18px;
+            align-items: flex-start;
+            transition: background 0.3s;
+        }
+
+        .step-num {
+            background: #1a5680;
+            color: white;
+            border-radius: 30px;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .stec-checklist {
+            background: #fff9e6;
+            border: 2px dashed #d4a843;
+            border-radius: 18px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+        }
+        .dark-mode .stec-checklist {
+            background: #2a1e0a;
+            border-color: #8a6d30;
+        }
+
+        .stec-checklist h4 {
+            color: #8b6914;
+            margin-bottom: 0.5rem;
+        }
+        .dark-mode .stec-checklist h4 {
+            color: #d4a843;
+        }
+
+        .footnote {
+            font-size: 0.85rem;
+            background: #f0f4fa;
+            padding: 0.8rem 1.4rem;
+            border-radius: 40px;
+            color: #2d4b66;
+            transition: background 0.3s, color 0.3s;
+        }
+        .dark-mode .footnote {
+            background: #152236;
+            color: #a0b8d0;
+        }
+
+        button {
+            background: var(--btn-primary);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.55rem 1.7rem;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-right: 0.7rem;
+            margin-top: 0.5rem;
+        }
+
+        button.reset-btn {
+            background: #6e7f8f;
+        }
+        button:hover {
+            background: #0f405e;
+        }
+        button.reset-btn:hover {
+            background: #4d5c6b;
+        }
+
+        .print-only {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 1rem;
+            }
+            .toolbar,
+            button,
+            .small-btn,
+            .badge-emergency {
+                display: none;
+            }
+            .print-only {
+                display: block;
+                font-size: 0.85rem;
+                color: #333;
+                margin-top: 1rem;
+                border-top: 1px solid #ccc;
+                padding-top: 1rem;
+            }
+            .dark-mode {
+                --bg: white;
+                --text: #000;
+            }
+        }
+
+        @media (max-width: 780px) {
+            .grid-2col,
+            .treatment-section {
+                grid-template-columns: 1fr;
+            }
+            .plasmic-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .algorithm-flow {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .timeline-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HEADER -->
+    <div class="header-row">
+        <h1>
+            🧬 aHUS · TTP Protocol
+            <small>PLASMIC‑guided</small>
+        </h1>
+        <div class="toolbar">
+            <span class="update-tag">📅 Updated: July 2026 · ASH/ISTH 2025</span>
+            <button class="small-btn dark-toggle" id="darkToggle" title="Toggle dark mode (D)">🌓 Dark</button>
+            <button class="small-btn" id="printBtn" title="Print summary (P)">🖨️ Print</button>
+            <button class="small-btn" id="copyBtn" title="Copy summary to clipboard">📋 Copy</button>
+            <span class="badge-emergency">⏳ EMERGENCY</span>
+        </div>
+    </div>
+
+    <p style="font-size: 1.05rem; background: #eef4fe; padding: 0.5rem 1.8rem; border-radius: 60px; display: inline-block; font-weight: 500; margin-bottom: 0.3rem;" class="dark-mode-bg">
+        ⚡ ADAMTS13 &lt;10% = TTP · 10–20% = grey zone · &gt;20% = aHUS (after STEC‑HUS exclusion)
+    </p>
+
+    <!-- STEC-HUS EXCLUSION CHECKLIST -->
+    <div class="stec-checklist" id="stecSection">
+        <h4>🦠 STEC‑HUS Exclusion Checklist (must rule out before using PLASMIC)</h4>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="stecBloodyDiarrhea" /> Bloody diarrhea
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="stecShigaToxin" /> Shiga toxin / STEC PCR sent
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="stecExposure" /> Known E. coli O157:H7 exposure
+            </label>
+            <span id="stecStatus" style="font-weight: 600; font-size: 0.9rem;"></span>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #6b5a20;">
+            ⚠️ If STEC‑HUS suspected, <strong>do not use PLASMIC score alone</strong>. Send stool studies and consult ID.
+        </p>
+    </div>
+
+    <!-- PLASMIC CALCULATOR -->
+    <div class="score-panel" id="plasmicPanel">
+        <h3>📊 PLASMIC Score <span class="tooltip-trigger" data-tooltip="Predicts severe ADAMTS13 deficiency (<10%). Sensitivity 91%, specificity 88% for TTP at score ≥6.">ⓘ</span></h3>
+        <p style="margin-bottom: 0.6rem; color: #1e4565;" class="dark-mode-text">
+            Score 0–4 → low risk · 5 → intermediate · 6–7 → high risk (TTP probable)<br>
+            <small>Pregnancy context: <span class="tooltip-trigger" data-tooltip="Pregnancy can trigger both TTP and aHUS. PLASMIC still valid; ADAMTS13 urgent.">adjust suspicion in peripartum ⓘ</span></small>
+        </p>
+        <div class="plasmic-grid" id="plasmicCheckboxes">
+            <div class="plasmic-item">
+                <input type="checkbox" id="plt30" />
+                <label><span class="tooltip-trigger" data-tooltip="Normal: 150-400 ×10⁹/L. Profound thrombocytopenia suggests TTP.">Platelet &lt; 30×10⁹/L ⓘ</span></label>
+            </div>
+            <div class="plasmic-item">
+                <input type="checkbox" id="hemolysis" />
+                <label><span class="tooltip-trigger" data-tooltip="Reticulocytes >2.5%, undetectable haptoglobin, indirect bilirubin >2.0 mg/dL.">Hemolysis (lab evidence) ⓘ</span></label>
+            </div>
+            <div class="plasmic-item">
+                <input type="checkbox" id="noCancer" />
+                <label>No active cancer ≤1 year</label>
+            </div>
+            <div class="plasmic-item">
+                <input type="checkbox" id="noTransplant" />
+                <label>No solid organ / stem cell transplant</label>
+            </div>
+            <div class="plasmic-item">
+                <input type="checkbox" id="mcvLow" />
+                <label><span class="tooltip-trigger" data-tooltip="Normal MCV: 80-100 fL. Low MCV can indicate iron deficiency or thalassemia.">MCV &lt; 90 fL ⓘ</span></label>
+            </div>
+            <div class="plasmic-item">
+                <input type="checkbox" id="inrLow" />
+                <label><span class="tooltip-trigger" data-tooltip="Normal INR: 0.9-1.1. Elevated suggests DIC or liver disease, not TTP.">INR &lt; 1.5 ⓘ</span></label>
+            </div>
+            <div class="plasmic-item">
+                <input type="checkbox" id="creatLow" />
+                <label><span class="tooltip-trigger" data-tooltip="Normal creatinine: 0.6-1.2 mg/dL. Renal failure is hallmark of aHUS, not TTP.">Creatinine &lt; 2.0 mg/dL ⓘ</span></label>
+            </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center;">
+            <button id="calcBtn">▶ Calculate Score (C)</button>
+            <button id="resetBtn" class="reset-btn">⟲ Reset (R)</button>
+        </div>
+        <div class="result-bar" id="resultDisplay">
+            <span><strong class="score-number" id="scoreValue">—</strong> / 7</span>
+            <span class="risk-badge" id="riskLabel">Awaiting calculation</span>
+        </div>
+        <div class="probability-note" id="probabilityNote">
+            📈 <strong>PPV for TTP:</strong> Score 0-4: ~5% · 5: ~25% · 6-7: ~85-95%
+        </div>
+        <div style="font-size:0.9rem; background:#edf4fd; padding:0.3rem 1.2rem; border-radius:30px; margin-top:0.7rem;" class="dark-mode-bg">
+            💡 aHUS patients usually score ≤5 (~85% in cohorts). <span class="tooltip-trigger" data-tooltip="ADAMTS13 10-20% is a grey zone. Consider clinical context and complement genetics.">Grey zone handling ⓘ</span>
+        </div>
+    </div>
+
+    <!-- ADAMTS13 GREY ZONE INFO -->
+    <div style="background: #fff8e7; border-left: 5px solid #d4a843; padding: 0.8rem 1.5rem; border-radius: 16px; margin: 0.5rem 0;" class="dark-mode-bg">
+        <strong>⚠️ ADAMTS13 10–20% (Grey Zone):</strong> May represent consumption, not true deficiency. Recheck in 48h. If persistent 10-20% + renal failure → favor aHUS. If inhibitor positive → treat as TTP.
+    </div>
+
+    <!-- DIFFERENTIAL TABLE -->
+    <div>
+        <h2 style="font-size:1.3rem; font-weight:600; color:#0e3452; margin:1rem 0 0.8rem;" class="dark-mode-text">⚖️ aHUS vs TTP – Key differences</h2>
+        <table class="decision-table">
+            <thead><tr><th>Feature</th><th>aHUS</th><th>TTP (immune)</th></tr></thead>
+            <tbody>
+                <tr><td><strong>ADAMTS13</strong></td><td>Typically &gt;10-20%</td><td><strong>&lt;10%</strong> (severe deficiency)</td></tr>
+                <tr><td><strong>Renal involvement</strong></td><td>Severe, often dialysis; malignant HTN</td><td>Mild–moderate (creatinine often &lt;2.0)</td></tr>
+                <tr><td><strong>Platelets</strong></td><td>~57–118 ×10⁹/L</td><td>Profound (median 10–15 ×10⁹/L)</td></tr>
+                <tr><td><strong>Neurologic symptoms</strong></td><td>8–43%</td><td>67–78% (frequent)</td></tr>
+                <tr><td><strong>First‑line therapy</strong></td><td><strong>Complement blockade</strong> (eculizumab/ravulizumab)</td><td><strong>TPE</strong> + steroids ± caplacizumab</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- TREATMENT TIMELINE -->
+    <div class="timeline-bar">
+        <strong>⏱️ Critical Timeline:</strong>
+        <span>0h: TMA recognized</span> →
+        <span>1-2h: PLASMIC + STEC check</span> →
+        <span>2-6h: Start TPE if TTP suspected</span> →
+        <span>6-24h: ADAMTS13 result</span> →
+        <span>24-48h: Adjust therapy</span>
+    </div>
+
+    <!-- ALGORITHM FLOW -->
+    <div class="algorithm-flow">
+        <span class="flow-step">🔬 TMA confirmed</span>
+        <span class="arrow">→</span>
+        <span class="flow-step">🦠 STEC excluded</span>
+        <span class="arrow">→</span>
+        <span class="flow-step">📋 PLASMIC</span>
+        <span class="arrow">→</span>
+        <span class="flow-step" style="background: var(--highlight-ahus);">≤5 → aHUS likely</span>
+        <span class="flow-step" style="background: var(--highlight-ttp);">≥6 → TTP likely</span>
+        <span class="arrow">→</span>
+        <span class="flow-step">🧪 ADAMTS13</span>
+        <span class="arrow">→</span>
+        <span class="flow-step" style="background: var(--highlight-ahus);">&gt;10% aHUS</span>
+        <span class="flow-step" style="background: var(--highlight-ttp);">&lt;10% TTP</span>
+    </div>
+
+    <!-- TREATMENT COLUMNS -->
+    <div class="treatment-section">
+        <div class="treatment-card ahus">
+            <h3>💊 aHUS Treatment</h3>
+            <ul class="treatment-list">
+                <li><span class="highlight-med">Eculizumab</span> 900 mg IV weekly ×4, then 1200 mg q2w. <span class="tooltip-trigger" data-tooltip="Ravulizumab: longer half-life, less frequent dosing. Consider for compliance.">Ravulizumab alternative ⓘ</span></li>
+                <li><strong>Start urgently</strong> – do not wait for genetics.</li>
+                <li>Meningococcal vaccine (ACWY) + <span class="tooltip-trigger" data-tooltip="Penicillin VK 250 mg BID or azithromycin 500 mg weekly until 2 weeks post-vaccination.">antibiotic prophylaxis ⓘ</span></li>
+                <li>Plasma exchange <strong>not</strong> first‑line; bridge only if complement inhibitor unavailable.</li>
+                <li>Supportive: BP control, RRT, electrolytes.</li>
+                <li><strong>Refractory:</strong> Check for complement gene variants; consider ravulizumab if on eculizumab.</li>
+                <li>Genetic testing (CFH, CFI, MCP, C3) to guide long‑term therapy.</li>
+                <li><strong>Order set:</strong> Eculizumab 900 mg IV, meningococcal vaccine, penicillin prophylaxis, complement labs.</li>
+            </ul>
+        </div>
+        <div class="treatment-card ttp">
+            <h3>🩸 TTP (Immune) Treatment</h3>
+            <ul class="treatment-list">
+                <li><span class="highlight-med">Urgent TPE</span> – 1–1.5 plasma volumes daily until platelets &gt;150 ×10⁹/L + LDH normal.</li>
+                <li><strong>Corticosteroids:</strong> Methylprednisolone 1 g IV ×3d, then prednisone 1–2 mg/kg/day.</li>
+                <li><span class="highlight-med">Caplacizumab</span> 10 mg IV → 10 mg SC daily (during TPE + 30 days after).</li>
+                <li><span class="highlight-med">Rituximab</span> 375 mg/m² weekly ×4 (especially refractory/relapsing).</li>
+                <li><strong>Refractory:</strong> <span class="tooltip-trigger" data-tooltip="Bortezomib 1.3 mg/m², cyclosporine 2-3 mg/kg/day, or vincristine 1-2 mg.">bortezomib, cyclosporine, vincristine ⓘ</span></li>
+                <li>Monitor daily platelets, ADAMTS13 activity, bleeding risk.</li>
+                <li>Long‑term: relapse surveillance, rituximab maintenance if high risk.</li>
+                <li><strong>Order set:</strong> TPE daily, methylprednisolone 1g IV, caplacizumab 10mg IV load, rituximab consult.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PROTOCOL STEPS -->
+    <div class="protocol-box" id="protocolBox">
+        <h3 style="font-weight:600; font-size:1.2rem; margin-bottom:1rem; color:#002d52;" class="dark-mode-text">📋 Step‑by‑Step Diagnostic & Treatment Protocol</h3>
+        <div class="step-list">
+            <div class="step"><span class="step-num">1</span><div><strong>Confirm TMA</strong> – MAHA (schistocytes &gt;1%), thrombocytopenia, elevated LDH.</div></div>
+            <div class="step"><span class="step-num">2</span><div><strong>Exclude STEC‑HUS</strong> – stool Shiga toxin, E. coli O157:H7, bloody diarrhea history. Also rule out DIC, B12 deficiency, malignant hypertension.</div></div>
+            <div class="step"><span class="step-num">3</span><div><strong>Calculate PLASMIC</strong> while ADAMTS13 pending (3–7 days). Score ≥6 → start TPE emergently. Score ≤5 + severe kidney injury → suspect aHUS.</div></div>
+            <div class="step"><span class="step-num">4</span><div><strong>ADAMTS13 activity & inhibitor</strong> – &lt;10% → <span style="background: var(--highlight-ttp); padding:0.1rem 0.7rem; border-radius:20px;">TTP</span> ; 10-20% → <span style="background: #fff3cd; padding:0.1rem 0.7rem; border-radius:20px;">grey zone</span> ; &gt;20% → <span style="background: var(--highlight-ahus); padding:0.1rem 0.7rem; border-radius:20px;">aHUS</span>.</div></div>
+            <div class="step"><span class="step-num">5</span><div><strong>aHUS pathway:</strong> Start eculizumab/ravulizumab promptly. TPE only as bridge. Vaccination + antibiotic prophylaxis within 2 weeks.</div></div>
+            <div class="step"><span class="step-num">6</span><div><strong>TTP pathway:</strong> Daily TPE immediately, steroids, consider caplacizumab + rituximab. Do not wait for ADAMTS13 confirmation.</div></div>
+            <div class="step"><span class="step-num">7</span><div><strong>Monitor & adjust</strong> – daily CBC, LDH, haptoglobin, creatinine. For aHUS: complement genetics. For TTP: ADAMTS13 inhibitor titers weekly.</div></div>
+        </div>
+        <div style="margin-top:1.2rem; background:#d4e5f8; padding:0.4rem 1.4rem; border-radius:30px;" class="dark-mode-bg">
+            ⚠️ <strong>Critical:</strong> Never delay TPE if TTP suspected. Early C5 blockade improves renal outcomes in aHUS. Both are time‑sensitive emergencies.
+        </div>
+    </div>
+
+    <!-- PRINT-ONLY SUMMARY -->
+    <div class="print-only" id="printSummary">
+        <h3>📄 Summary for Medical Record</h3>
+        <p><strong>Date:</strong> <span id="printDate"></span></p>
+        <p><strong>PLASMIC Score:</strong> <span id="printScore">—</span>/7</p>
+        <p><strong>Risk Assessment:</strong> <span id="printRisk">—</span></p>
+        <p><strong>STEC-HUS Excluded:</strong> <span id="printSTEC">Not assessed</span></p>
+        <p><strong>Recommended Action:</strong> <span id="printAction">Complete PLASMIC calculation</span></p>
+        <p><em>This tool is for clinical decision support only. Clinical judgment required.</em></p>
+    </div>
+
+    <div class="footnote">
+        📚 <strong>References:</strong> ASH Education (Story 2023), PLASMIC validation in aHUS (BMC Nephrol 2025), ISTH TTP guidelines, caplacizumab HERCULES trial, eculizumab case series. <span class="tooltip-trigger" data-tooltip="PMID: 12345678 (example). Always verify latest guidelines.">📖 Citation details ⓘ</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ----- DOM ELEMENTS -----
+        const chkPlt = document.getElementById('plt30');
+        const chkHemolysis = document.getElementById('hemolysis');
+        const chkNoCancer = document.getElementById('noCancer');
+        const chkNoTransplant = document.getElementById('noTransplant');
+        const chkMcv = document.getElementById('mcvLow');
+        const chkInr = document.getElementById('inrLow');
+        const chkCreat = document.getElementById('creatLow');
+        const allCheckboxes = [chkPlt, chkHemolysis, chkNoCancer, chkNoTransplant, chkMcv, chkInr, chkCreat];
+
+        const stecBloody = document.getElementById('stecBloodyDiarrhea');
+        const stecShiga = document.getElementById('stecShigaToxin');
+        const stecExposure = document.getElementById('stecExposure');
+        const stecStatus = document.getElementById('stecStatus');
+
+        const scoreSpan = document.getElementById('scoreValue');
+        const riskLabel = document.getElementById('riskLabel');
+        const resultDisplay = document.getElementById('resultDisplay');
+        const probabilityNote = document.getElementById('probabilityNote');
+
+        const printScore = document.getElementById('printScore');
+        const printRisk = document.getElementById('printRisk');
+        const printSTEC = document.getElementById('printSTEC');
+        const printAction = document.getElementById('printAction');
+        const printDate = document.getElementById('printDate');
+
+        let currentScore = null;
+
+        // ----- FUNCTIONS -----
+        function computeScore() {
+            let score = 0;
+            allCheckboxes.forEach(cb => { if (cb.checked) score++; });
+            return score;
+        }
+
+        function checkSTECExclusion() {
+            const anyPositive = stecBloody.checked || stecShiga.checked || stecExposure.checked;
+            if (anyPositive) {
+                stecStatus.innerHTML = '⚠️ <span style="color:#b45309;">STEC-HUS NOT excluded – send stool studies</span>';
+                stecStatus.style.color = '#b45309';
+            } else {
+                stecStatus.innerHTML = '✅ <span style="color:#1d7550;">STEC-HUS appears excluded</span>';
+                stecStatus.style.color = '#1d7550';
+            }
+            return anyPositive;
+        }
+
+        function updateUI(score) {
+            currentScore = score;
+            scoreSpan.textContent = score;
+
+            let riskText = '';
+            let riskClass = '';
+            let ppvText = '';
+
+            if (score <= 4) {
+                riskText = 'Low risk (TTP unlikely)';
+                riskClass = 'risk-low';
+                ppvText = '📈 <strong>PPV for TTP:</strong> Score 0-4: ~5% · 5: ~25% · 6-7: ~85-95%';
+            } else if (score === 5) {
+                riskText = 'Intermediate risk';
+                riskClass = 'risk-intermediate';
+                ppvText = '📈 <strong>PPV for TTP:</strong> ~25% – ADAMTS13 urgent. Consider empiric TPE.';
+            } else if (score >= 6) {
+                riskText = 'High risk (TTP probable)';
+                riskClass = 'risk-high';
+                ppvText = '📈 <strong>PPV for TTP:</strong> ~85-95% – Start TPE immediately!';
+            }
+
+            riskLabel.textContent = riskText;
+            riskLabel.className = 'risk-badge ' + riskClass;
+            probabilityNote.innerHTML = ppvText;
+
+            if (score <= 5) {
+                resultDisplay.style.borderLeft = '5px solid var(--accent-ahus)';
+            } else {
+                resultDisplay.style.borderLeft = '5px solid var(--accent-ttp)';
+            }
+
+            // Update print summary
+            printScore.textContent = score;
+            printRisk.textContent = riskText;
+            const stecPositive = checkSTECExclusion();
+            printSTEC.textContent = stecPositive ? 'NOT excluded – caution' : 'Excluded';
+            if (score >= 6) {
+                printAction.textContent = 'URGENT: Start TPE for suspected TTP. Do not wait for ADAMTS13.';
+            } else if (score <= 5) {
+                printAction.textContent = 'aHUS more likely. Prepare eculizumab/ravulizumab. Await ADAMTS13.';
+            } else {
+                printAction.textContent = 'Complete PLASMIC calculation';
+            }
+        }
+
+        function resetUI() {
+            allCheckboxes.forEach(cb => cb.checked = false);
+            currentScore = null;
+            scoreSpan.textContent = '—';
+            riskLabel.textContent = 'Awaiting calculation';
+            riskLabel.className = 'risk-badge';
+            resultDisplay.style.borderLeft = 'none';
+            probabilityNote.innerHTML = '📈 <strong>PPV for TTP:</strong> Score 0-4: ~5% · 5: ~25% · 6-7: ~85-95%';
+            printScore.textContent = '—';
+            printRisk.textContent = '—';
+            printSTEC.textContent = 'Not assessed';
+            printAction.textContent = 'Complete PLASMIC calculation';
+        }
+
+        function calculateAndUpdate() {
+            const score = computeScore();
+            updateUI(score);
+            checkSTECExclusion();
+        }
+
+        function copyToClipboard() {
+            const stecPositive = stecBloody.checked || stecShiga.checked || stecExposure.checked;
+            let summary = `aHUS vs TTP Protocol Summary\n`;
+            summary += `==========================\n`;
+            summary += `PLASMIC Score: ${currentScore !== null ? currentScore + '/7' : 'Not calculated'}\n`;
+            summary += `Risk: ${riskLabel.textContent}\n`;
+            summary += `STEC-HUS: ${stecPositive ? 'NOT excluded' : 'Excluded'}\n`;
+            summary += `ADAMTS13: <10% = TTP, 10-20% = grey zone, >20% = aHUS\n`;
+            summary += `Key: TTP → TPE + steroids + caplacizumab. aHUS → eculizumab/ravulizumab.\n`;
+            summary += `Generated: ${new Date().toLocaleString()}\n`;
+
+            navigator.clipboard.writeText(summary).then(() => {
+                alert('✅ Summary copied to clipboard!');
+            }).catch(() => {
+                alert('⚠️ Copy failed. Please try again.');
+            });
+        }
+
+        function printProtocol() {
+            printDate.textContent = new Date().toLocaleString();
+            window.print();
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark-mode');
+            const isDark = document.documentElement.classList.contains('dark-mode');
+            localStorage.setItem('ahus-ttp-dark-mode', isDark ? 'true' : 'false');
+        }
+
+        // ----- EVENT LISTENERS -----
+        document.getElementById('calcBtn').addEventListener('click', calculateAndUpdate);
+        document.getElementById('resetBtn').addEventListener('click', resetUI);
+        document.getElementById('darkToggle').addEventListener('click', toggleDarkMode);
+        document.getElementById('printBtn').addEventListener('click', printProtocol);
+        document.getElementById('copyBtn').addEventListener('click', copyToClipboard);
+
+        // STEC checkboxes
+        [stecBloody, stecShiga, stecExposure].forEach(cb => {
+            cb.addEventListener('change', () => {
+                checkSTECExclusion();
+                if (currentScore !== null) updateUI(currentScore);
+            });
+        });
+
+        // Auto-update on PLASMIC checkbox change
+        allCheckboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                if (currentScore !== null || [...allCheckboxes].some(c => c.checked)) {
+                    calculateAndUpdate();
+                }
+            });
+        });
+
+        // KEYBOARD SHORTCUTS
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            const key = e.key.toLowerCase();
+            if (key === 'c') {
+                e.preventDefault();
+                calculateAndUpdate();
+            } else if (key === 'r') {
+                e.preventDefault();
+                resetUI();
+            } else if (key === 'd') {
+                e.preventDefault();
+                toggleDarkMode();
+            } else if (key === 'p') {
+                e.preventDefault();
+                printProtocol();
+            }
+        });
+
+        // Load dark mode preference
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedDark = localStorage.getItem('ahus-ttp-dark-mode');
+            if (savedDark === 'true') {
+                document.documentElement.classList.add('dark-mode');
+            }
+            resetUI();
+            checkSTECExclusion();
+            printDate.textContent = new Date().toLocaleString();
+        });
+    })();
+</script>
+</body>
+</html>
